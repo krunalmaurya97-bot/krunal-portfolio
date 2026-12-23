@@ -9,7 +9,24 @@ function subscribe(callback: () => void) {
     attributes: true,
     attributeFilter: ["data-theme"],
   });
-  return () => observer.disconnect();
+
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  const onMediaChange = (e: MediaQueryListEvent) => {
+    try {
+      if (!localStorage.getItem("portfolio-theme")) {
+        document.documentElement.setAttribute("data-theme", e.matches ? "light" : "dark");
+      }
+    } catch {
+      /* storage unavailable */
+    }
+    callback();
+  };
+  media.addEventListener("change", onMediaChange);
+
+  return () => {
+    observer.disconnect();
+    media.removeEventListener("change", onMediaChange);
+  };
 }
 
 function getSnapshot(): "dark" | "light" {
