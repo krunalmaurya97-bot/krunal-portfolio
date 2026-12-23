@@ -1,15 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowUp, CheckCircle2, Copy, Download, Mail, Phone } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUp,
+  Briefcase,
+  CheckCircle2,
+  Copy,
+  Download,
+  Loader2,
+  Mail,
+  Phone,
+} from "lucide-react";
 import LinkedInIcon from "@/components/LinkedInIcon";
 import { MagneticButton, SectionHeader, SpotlightCard } from "@/components/ui/MotionPrimitives";
 import { profile } from "@/data/portfolio";
 
+const roleOptions = ["Node.js Backend", "PHP / Laravel", "Full-Stack", "Backend Lead", "Other"];
+const workModeOptions = ["Remote", "Hybrid", "On-site"];
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    company: "",
+    role: roleOptions[0],
+    workMode: workModeOptions[0],
+    message: "",
+    website: "",
+  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState("");
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -22,16 +43,66 @@ export default function Contact() {
     }
   };
 
-  const submit = (e: React.FormEvent) => {
+  const resetForm = () => {
+    setForm({
+      name: "",
+      email: "",
+      company: "",
+      role: roleOptions[0],
+      workMode: workModeOptions[0],
+      message: "",
+      website: "",
+    });
+    setStatus("idle");
+    setErrorMsg("");
+  };
+
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio enquiry from ${form.name || "a visitor"}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setStatus("submitting");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/shortlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          company: form.company,
+          role: form.role,
+          workMode: form.workMode,
+          message: form.message,
+          website: form.website,
+        }),
+      });
+
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setStatus("error");
+        setErrorMsg(data.error || "Could not send right now. Please try emailing directly.");
+        return;
+      }
+
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+      setErrorMsg("Network error. Please try again or email directly.");
+    }
+  };
+
+  const mailtoFallbackHref = () => {
+    const subject = encodeURIComponent(
+      `HR Shortlist: ${form.company || "Company"} — ${form.role}`
+    );
+    const body = encodeURIComponent(
+      `Company: ${form.company}\nRole: ${form.role}\nWork Mode: ${form.workMode}\nNotes: ${form.message}\n\n— ${form.name} (${form.email})`
+    );
+    return `mailto:${profile.email}?subject=${subject}&body=${body}`;
   };
 
   const inputCls =
-    "w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition focus:border-[var(--accent-primary)]";
+    "w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition focus:border-[var(--accent-primary)]";
 
   return (
     <section
@@ -103,66 +174,207 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <SpotlightCard className="h-fit p-6 sm:p-8">
-              <form onSubmit={submit}>
-                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">Send a message</h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  Opens your email app addressed to Krunal — no backend needed.
+              <div>
+                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                  Shortlist for a role
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                  Delivered directly to Krunal&apos;s inbox.
                 </p>
-                <div className="mt-5 space-y-4">
-                  <div>
-                    <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
-                      Your name
-                    </label>
-                    <input
-                      id="name"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="Recruiter / hiring manager"
-                      className={inputCls}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]">
-                      Your email
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      placeholder="you@company.com"
-                      className={inputCls}
-                    />
-                  </div>
-                  <div>
-                    <label
-                      htmlFor="message"
-                      className="mb-1.5 block text-sm font-medium text-[var(--text-secondary)]"
-                    >
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      required
-                      rows={4}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Hi Krunal, we'd like to discuss…"
-                      className={inputCls}
-                    />
-                  </div>
-                  <MagneticButton className="w-full">
+              </div>
+
+              <AnimatePresence mode="wait">
+                {status === "sent" ? (
+                  <motion.div
+                    key="sent"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="mt-6 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] p-6 text-center"
+                  >
+                    <CheckCircle2 className="mx-auto h-10 w-10 text-[var(--accent-primary)]" />
+                    <h4 className="mt-3 font-display text-lg font-bold text-[var(--text-primary)]">
+                      Shortlist received!
+                    </h4>
+                    <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+                      Thank you{form.name ? `, ${form.name}` : ""}. Krunal has received your details in his inbox and
+                      will respond shortly.
+                    </p>
                     <button
-                      type="submit"
-                      className="w-full rounded-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-copper)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:brightness-110"
+                      type="button"
+                      onClick={resetForm}
+                      className="mt-5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-2 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-border)]"
                     >
-                      {sent ? "Opening your email app…" : "Send via email"}
+                      Submit another
                     </button>
-                  </MagneticButton>
-                </div>
-              </form>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="shortlist-form"
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2 }}
+                    onSubmit={submit}
+                    className="mt-5 space-y-4"
+                  >
+                    {/* Honeypot field for spam protection */}
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.website}
+                      onChange={(e) => setForm({ ...form, website: e.target.value })}
+                      className="hidden"
+                      aria-hidden="true"
+                    />
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+                        >
+                          HR / Recruiter name
+                        </label>
+                        <input
+                          id="contact-name"
+                          required
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Your name"
+                          className={inputCls}
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="contact-email"
+                          className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+                        >
+                          Work email
+                        </label>
+                        <input
+                          id="contact-email"
+                          type="email"
+                          required
+                          value={form.email}
+                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          placeholder="you@company.com"
+                          className={inputCls}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-company"
+                        className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+                      >
+                        Company name
+                      </label>
+                      <input
+                        id="contact-company"
+                        required
+                        value={form.company}
+                        onChange={(e) => setForm({ ...form, company: e.target.value })}
+                        placeholder="Company / Hiring organization"
+                        className={inputCls}
+                      />
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="contact-role"
+                          className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+                        >
+                          Role / Stack
+                        </label>
+                        <select
+                          id="contact-role"
+                          value={form.role}
+                          onChange={(e) => setForm({ ...form, role: e.target.value })}
+                          className={inputCls}
+                        >
+                          {roleOptions.map((r) => (
+                            <option key={r} value={r}>
+                              {r}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="contact-workmode"
+                          className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+                        >
+                          Work mode
+                        </label>
+                        <select
+                          id="contact-workmode"
+                          value={form.workMode}
+                          onChange={(e) => setForm({ ...form, workMode: e.target.value })}
+                          className={inputCls}
+                        >
+                          {workModeOptions.map((w) => (
+                            <option key={w} value={w}>
+                              {w}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-message"
+                        className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+                      >
+                        Interview slot / role notes (optional)
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        rows={3}
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        placeholder="Share JD link, interview availability, or compensation range..."
+                        className={inputCls}
+                      />
+                    </div>
+
+                    {status === "error" && (
+                      <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-400">
+                        <p>{errorMsg}</p>
+                        <a
+                          href={mailtoFallbackHref()}
+                          className="mt-1.5 inline-block font-semibold underline hover:text-rose-300"
+                        >
+                          Send via your email app instead →
+                        </a>
+                      </div>
+                    )}
+
+                    <MagneticButton className="w-full">
+                      <button
+                        type="submit"
+                        disabled={status === "submitting"}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-copper)] px-6 py-3 text-sm font-semibold text-[var(--accent-contrast)] transition hover:brightness-110 disabled:opacity-60"
+                      >
+                        {status === "submitting" ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" /> Sending...
+                          </>
+                        ) : (
+                          <>
+                            <Briefcase className="h-4 w-4" /> Send shortlist to Krunal
+                          </>
+                        )}
+                      </button>
+                    </MagneticButton>
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </SpotlightCard>
           </motion.div>
         </div>
