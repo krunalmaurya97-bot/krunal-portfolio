@@ -11,14 +11,7 @@ function subscribe(callback: () => void) {
   });
 
   const media = window.matchMedia("(prefers-color-scheme: light)");
-  const onMediaChange = (e: MediaQueryListEvent) => {
-    try {
-      if (!localStorage.getItem("portfolio-theme")) {
-        document.documentElement.setAttribute("data-theme", e.matches ? "light" : "dark");
-      }
-    } catch {
-      /* storage unavailable */
-    }
+  const onMediaChange = () => {
     callback();
   };
   media.addEventListener("change", onMediaChange);
@@ -30,7 +23,9 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): "dark" | "light" {
-  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "light" || attr === "dark") return attr;
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
 function getServerSnapshot(): "dark" | "light" {
