@@ -7,14 +7,14 @@ import { education, experience, languages } from "@/data/portfolio";
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="experience" className="scroll-mt-20 py-14 sm:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
-          eyebrow="03 — Experience & education"
-          title="Four years, one company, eight-plus products"
+          number="03"
+          title="Experience & education"
         />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-5">
+        <div className="mt-8 grid gap-6 lg:grid-cols-5">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

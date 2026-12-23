@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { JetBrains_Mono, Outfit, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import { MotionProvider, ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import "./globals.css";
 
@@ -19,6 +19,12 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["600", "700"],
 });
 
 const SITE_URL = "https://krunalmaurya.dev";
@@ -108,7 +114,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${syne.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[var(--bg-canvas)] text-[var(--text-primary)]">
         <script

@@ -36,7 +36,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-20 sm:py-24"
+      className="scroll-mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-14 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-10 lg:grid-cols-2">
@@ -47,8 +47,8 @@ export default function Contact() {
             transition={{ duration: 0.5 }}
           >
             <SectionHeader
-              eyebrow="04 — Contact"
-              title="Let's build your next backend"
+              number="05"
+              title="Contact"
               description="Available for immediate joining. Reach out for backend roles in Node.js or PHP/Laravel, or to discuss a project — I usually reply within a day."
             />
 
@@ -168,7 +168,7 @@ export default function Contact() {
         </div>
       </div>
 
-      <footer className="mx-auto mt-16 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] px-5 pt-8 text-sm text-[var(--text-muted)]">
+      <footer className="mx-auto mt-12 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] px-5 pt-6 text-sm text-[var(--text-muted)]">
         <p>© 2026 Krunal Maurya · Backend Developer · Ahmedabad, India</p>
         <a
           href="#top"

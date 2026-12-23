@@ -120,12 +120,12 @@ export function MagneticButton({
 }
 
 export function SectionHeader({
-  eyebrow,
+  number,
   title,
   description,
   headingId,
 }: {
-  eyebrow: React.ReactNode;
+  number: string;
   title: string;
   description?: string;
   headingId?: string;
@@ -137,17 +137,20 @@ export function SectionHeader({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent-light)]">
-        {eyebrow}
-      </p>
       <h2
         id={headingId}
-        className="mt-2.5 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]"
+        className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-[2.25rem] lg:leading-[1.15]"
       >
-        {title}
+        <span
+          style={{ fontFamily: "var(--font-metric)" }}
+          className="text-xl font-bold tabular-nums text-[var(--accent-primary)] sm:text-2xl"
+        >
+          {number} —
+        </span>
+        <span>{title}</span>
       </h2>
       {description && (
-        <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
           {description}
         </p>
       )}

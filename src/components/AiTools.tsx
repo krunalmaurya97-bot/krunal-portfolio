@@ -1,23 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import { SectionHeader, SpotlightCard } from "@/components/ui/MotionPrimitives";
 import { aiTools } from "@/data/portfolio";
 
 export default function AiTools() {
   return (
-    <section id="ai-tools" aria-labelledby="ai-tools-heading" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="ai-tools" aria-labelledby="ai-tools-heading" className="scroll-mt-20 py-14 sm:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeader
             headingId="ai-tools-heading"
-            eyebrow={
-              <>
-                <Sparkles className="h-3.5 w-3.5" /> AI-powered workflow
-              </>
-            }
-            title="AI tools I build with, every day"
+            number="04"
+            title="AI-powered workflow"
             description="AI doesn't replace engineering judgment — it multiplies it. These are the tools in my daily backend workflow, from agentic coding in large Laravel/Node codebases to prototyping Gemini-powered features."
           />
 
@@ -26,7 +22,7 @@ export default function AiTools() {
           </span>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {aiTools.map((tool, i) => (
             <motion.article
               key={tool.name}
@@ -70,20 +66,6 @@ export default function AiTools() {
             </motion.article>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
-          className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-dashed border-[var(--accent-border)] bg-[var(--accent-soft)] px-6 py-5"
-        >
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-            <strong className="font-semibold text-[var(--text-primary)]">My approach:</strong> AI for speed —
-            boilerplate, search, first drafts and test cases. Human judgment for architecture, security (JWT/RBAC),
-            payments and production correctness.
-          </p>
-        </motion.div>
       </div>
     </section>
   );

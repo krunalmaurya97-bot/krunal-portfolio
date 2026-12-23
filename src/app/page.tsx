@@ -20,8 +20,8 @@ export default function Home() {
         <Hero />
         <Projects />
         <Skills />
-        <AiTools />
         <Experience />
+        <AiTools />
         <Contact />
       </main>
     </>

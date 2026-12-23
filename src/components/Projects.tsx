@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, GitBranch, Layers, Lightbulb, User } from "lucide-react";
 import { SectionHeader, SpotlightCard } from "@/components/ui/MotionPrimitives";
@@ -19,12 +20,12 @@ export default function Projects() {
   const [viewMode, setViewMode] = useState<ViewMode>("full");
 
   return (
-    <section id="projects" className="scroll-mt-20 py-20 sm:py-24">
+    <section id="projects" className="scroll-mt-20 py-14 sm:py-16">
       <div className="mx-auto max-w-6xl px-5">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeader
-            eyebrow="01 — Selected work"
-            title="Production systems, explained like case studies"
+            number="01"
+            title="Featured projects"
             description="Recruiters scan the headline. Engineers read the decision underneath. Both layers are here — no invented metrics, just the tradeoffs that actually shaped these systems."
           />
 
@@ -63,7 +64,7 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {projects.map((p, i) => (
             <motion.article
               key={p.id}
@@ -73,21 +74,43 @@ export default function Projects() {
               transition={{ duration: 0.5, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="flex"
             >
-              <SpotlightCard className="flex w-full flex-col p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-4">
-                  <div className={`h-1.5 w-14 rounded-full bg-gradient-to-r ${accentBars[i % accentBars.length]}`} />
-                  <span className="font-mono text-xs text-[var(--text-muted)]">0{i + 1}</span>
+              <SpotlightCard className="flex w-full flex-col overflow-hidden">
+                <div className="p-3.5 pb-0">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+                    <Image
+                      src={p.image}
+                      alt={`${p.codename} — ${p.title}`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 560px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                    />
+                    <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-white/20 bg-black/55 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-amber-300 backdrop-blur-md">
+                        {p.domain}
+                      </span>
+                      <span className="font-mono text-xs font-semibold text-white/90">0{i + 1}</span>
+                    </div>
+                  </div>
                 </div>
 
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-light)]">
-                  {p.domain}
-                </p>
-                <h3 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-[15px] font-medium leading-relaxed text-[var(--text-primary)]/90">
-                  {p.headline}
-                </p>
+                <div className="flex flex-1 flex-col p-6 pt-5 sm:p-8 sm:pt-6">
+                  <div className="flex items-center gap-3">
+                    <div className={`h-1.5 w-10 rounded-full bg-gradient-to-r ${accentBars[i % accentBars.length]}`} />
+                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-light)]">
+                      {p.codename}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                    {p.codename} <span className="font-sans text-base font-medium text-[var(--text-secondary)]">· {p.title}</span>
+                  </h3>
+                  <p className="mt-2 text-[15px] font-medium leading-relaxed text-[var(--text-primary)]/90">
+                    {p.headline}
+                  </p>
 
                 <AnimatePresence mode="wait" initial={false}>
                   {viewMode === "full" ? (
@@ -147,15 +170,16 @@ export default function Projects() {
                   )}
                 </AnimatePresence>
 
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  {p.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors group-hover:border-[var(--border-strong)] group-hover:text-[var(--text-primary)]"
-                    >
-                      {s}
-                    </span>
-                  ))}
+                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                    {p.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)] transition-colors group-hover:border-[var(--border-strong)] group-hover:text-[var(--text-primary)]"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </SpotlightCard>
             </motion.article>

@@ -23,12 +23,12 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-20 sm:py-24"
+      className="scroll-mt-20 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-14 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-5">
         <SectionHeader
-          eyebrow="02 — Technical skills"
-          title="Grouped by how I actually build"
+          number="02"
+          title="Technical skills"
           description="No percentage bars — they mean nothing. Every skill below is backed by production work in the case studies above."
         />
 
@@ -62,7 +62,7 @@ export default function Skills() {
           })}
         </div>
 
-        <motion.div layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visibleGroups.map((g, i) => {
               const Icon = icons[g.icon] ?? Server;

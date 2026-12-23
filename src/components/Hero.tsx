@@ -43,7 +43,7 @@ const itemVariants = {
 
 export default function Hero() {
   return (
-    <section id="top" className="bg-architectural-grid relative overflow-hidden pt-28 pb-10 sm:pt-36 sm:pb-14">
+    <section id="top" className="bg-architectural-grid relative overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10">
       {/* Ambient Obsidian & Copper Glows */}
       <div
         aria-hidden="true"
@@ -62,19 +62,9 @@ export default function Hero() {
           animate="visible"
           className="lg:col-span-7"
         >
-          <motion.div variants={itemVariants}>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1.5 text-xs font-medium text-[var(--accent-light)]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              {profile.availability} · {profile.location}
-            </span>
-          </motion.div>
-
           <motion.h1
             variants={itemVariants}
-            className="mt-6 font-display text-4xl font-bold leading-[1.04] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.75rem]"
+            className="font-display text-4xl font-bold leading-[1.04] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.75rem]"
           >
             {profile.name}
             <span className="mt-2 block bg-gradient-to-r from-[var(--accent-light)] via-[var(--accent-primary)] to-[var(--accent-copper)] bg-clip-text text-transparent">
@@ -163,23 +153,6 @@ export default function Hero() {
                   sizes="(max-width: 1024px) 100vw, 420px"
                   className="object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
-                />
-
-                {/* Floating Identity Tag */}
-                <div className="absolute inset-x-3.5 bottom-3.5 flex items-center justify-between rounded-xl border border-white/15 bg-black/55 px-3.5 py-2.5 backdrop-blur-md">
-                  <div>
-                    <p className="font-display text-sm font-semibold text-white">{profile.name}</p>
-                    <p className="font-mono text-[11px] text-amber-300">
-                      {profile.role} · {profile.experience}
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-emerald-400/30 bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-                    READY
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -191,7 +164,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: 0.3 }}
-        className="relative mx-auto mt-12 max-w-6xl px-5"
+        className="relative mx-auto mt-9 max-w-6xl px-5"
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {stats.map((s) => (
@@ -199,7 +172,10 @@ export default function Hero() {
               key={s.label}
               className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-4 transition hover:border-[var(--accent-border)]"
             >
-              <div className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+              <div
+                style={{ fontFamily: "var(--font-metric)" }}
+                className="text-2xl font-bold tracking-tight tabular-nums text-[var(--text-primary)] sm:text-3xl"
+              >
                 {s.value}
               </div>
               <div className="mt-1 text-xs leading-snug text-[var(--text-secondary)]">{s.label}</div>
@@ -209,7 +185,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Infinite Tech Stack Marquee */}
-      <div className="relative mt-14 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-3.5">
+      <div className="relative mt-10 border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 py-3.5">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[var(--bg-canvas)] to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[var(--bg-canvas)] to-transparent" />
         <div className="overflow-hidden">

@@ -4,6 +4,7 @@
   --font-display: var(--font-syne), system-ui, sans-serif;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-metric: var(--font-outfit), system-ui, sans-serif;
 }
 
 :root,

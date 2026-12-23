@@ -24,6 +24,8 @@ export const stats = [
 
 export type Project = {
   id: string;
+  codename: string;
+  image: string;
   title: string;
   headline: string;
   domain: string;
@@ -38,6 +40,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "ride-booking",
+    codename: "SwiftRide",
+    image: "/projects/swiftride-photo.jpg",
     title: "Ride Booking & Live Tracking",
     headline: "Live ride tracking that stays accurate when hundreds of drivers move at once.",
     domain: "Mobility · Real-time",
@@ -56,6 +60,8 @@ export const projects: Project[] = [
   },
   {
     id: "food-delivery",
+    codename: "CraveDash",
+    image: "/projects/cravedash-photo.jpg",
     title: "Food Delivery Platform",
     headline: "Order workflows from restaurant menu to doorstep — without status confusion.",
     domain: "Food delivery · Multi-role",
@@ -74,6 +80,8 @@ export const projects: Project[] = [
   },
   {
     id: "hotel-management",
+    codename: "StayGrid",
+    image: "/projects/staygrid-photo.jpg",
     title: "Hotel Management System",
     headline: "Booking and availability that hotel staff can trust at the front desk.",
     domain: "Hospitality · Admin dashboards",
@@ -92,6 +100,8 @@ export const projects: Project[] = [
   },
   {
     id: "auction",
+    codename: "BidPulse",
+    image: "/projects/bidpulse-photo.jpg",
     title: "Auction Management System",
     headline: "Real-time bidding where the last second matters most.",
     domain: "Auctions · Real-time bidding",

@@ -2,16 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { MagneticButton } from "@/components/ui/MotionPrimitives";
 import { profile } from "@/data/portfolio";
 
 const links = [
   { href: "#projects", id: "projects", label: "Projects" },
   { href: "#skills", id: "skills", label: "Skills" },
-  { href: "#ai-tools", id: "ai-tools", label: "AI Tools" },
   { href: "#experience", id: "experience", label: "Experience" },
+  { href: "#ai-tools", id: "ai-tools", label: "AI Tools" },
   { href: "#contact", id: "contact", label: "Contact" },
 ];
 
@@ -99,15 +98,6 @@ export default function Header() {
 
         <div className="hidden items-center gap-2.5 md:flex">
           <ThemeToggle />
-          <MagneticButton strength={0.22}>
-            <a
-              href="/Krunal-Maurya-Resume.pdf"
-              download
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-copper)] px-4 py-2 text-sm font-semibold text-[var(--accent-contrast)] shadow-sm transition hover:brightness-110"
-            >
-              <Download className="h-3.5 w-3.5" /> Resume
-            </a>
-          </MagneticButton>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
@@ -144,14 +134,6 @@ export default function Header() {
                   {l.label}
                 </a>
               ))}
-              <a
-                href="/Krunal-Maurya-Resume.pdf"
-                download
-                onClick={() => setOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-copper)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)]"
-              >
-                <Download className="h-4 w-4" /> Download Resume
-              </a>
             </div>
           </motion.nav>
         )}
