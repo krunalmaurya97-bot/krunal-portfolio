@@ -89,6 +89,126 @@ export async function POST(req: Request) {
     </div>
   `;
 
+
+  const html2 = ` 
+  <div style="font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:560px;margin:24px auto;padding:0;border:1px solid #e4e4e7;border-radius:14px;background:#ffffff;color:#18181b;overflow:hidden;">
+
+  
+  <div style="padding:28px 28px 22px;background:#faf8f5;border-bottom:1px solid #e4e4e7;">
+
+    <div style="display:inline-block;padding:6px 11px;border:1px solid #e4e4e7;border-radius:20px;background:#ffffff;margin-bottom:18px;">
+      <span style="font-size:11px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#d97706;">
+        &#10003; NEW HR SHORTLIST
+      </span>
+    </div>
+
+    <h2 style="margin:0 0 10px;font-size:24px;line-height:1.35;font-weight:750;color:#18181b;">
+      You've been shortlisted!
+    </h2>
+
+    <p style="margin:0;font-size:14px;line-height:1.6;color:#71717a;">
+      <strong style="color:#18181b;">${safeCompany}</strong> has shortlisted your profile for a potential opportunity.
+    </p>
+
+  </div>
+
+  <div style="padding:26px 28px 28px;">
+
+   
+    <div style="margin-bottom:22px;">
+      <p style="margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#71717a;">
+        Recruiter Information
+      </p>
+
+      <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
+
+        <tr>
+          <td style="padding:11px 0;color:#71717a;width:35%;border-bottom:1px solid #e4e4e7;">
+            HR / Recruiter
+          </td>
+          <td style="padding:11px 0;font-weight:600;color:#18181b;border-bottom:1px solid #e4e4e7;">
+            ${safeName}
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:11px 0;color:#71717a;border-bottom:1px solid #e4e4e7;">
+            Work Email
+          </td>
+          <td style="padding:11px 0;border-bottom:1px solid #e4e4e7;word-break:break-word;">
+            <a href="mailto:${safeEmail}" style="color:#d97706;font-weight:600;text-decoration:none;">
+              ${safeEmail}
+            </a>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:11px 0;color:#71717a;">
+            Company
+          </td>
+          <td style="padding:11px 0;font-weight:600;color:#18181b;">
+            ${safeCompany}
+          </td>
+        </tr>
+
+      </table>
+    </div>
+
+  
+    <div style="margin-bottom:22px;">
+
+      <p style="margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:#71717a;">
+        Opportunity Details
+      </p>
+
+      <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px;">
+
+        <tr>
+          <td style="padding:11px 0;color:#71717a;width:35%;border-bottom:1px solid #e4e4e7;">
+            Role / Stack
+          </td>
+          <td style="padding:11px 0;font-weight:600;color:#18181b;border-bottom:1px solid #e4e4e7;">
+            ${safeRole}
+          </td>
+        </tr>
+
+        <tr>
+          <td style="padding:11px 0;color:#71717a;">
+            Work Mode
+          </td>
+          <td style="padding:11px 0;font-weight:600;color:#18181b;">
+            ${safeWorkMode}
+          </td>
+        </tr>
+
+      </table>
+    </div>
+
+    <div style="padding:18px;border-radius:10px;background:#faf8f5;border:1px solid #e4e4e7;">
+
+      <p style="margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#71717a;">
+        Notes / Interview Details
+      </p>
+
+      <div style="font-size:14px;line-height:1.7;color:#18181b;white-space:pre-line;word-break:break-word;">
+        ${safeMessage}
+      </div>
+
+    </div>
+
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e4e4e7;text-align:center;">
+
+      <p style="margin:0;font-size:12px;line-height:1.6;color:#71717a;">
+        This notification is regarding your recruitment shortlist.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+`
+
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -101,7 +221,7 @@ export async function POST(req: Request) {
         to: [toEmail],
         reply_to: email,
         subject,
-        html,
+        html: html2,
       }),
     });
 

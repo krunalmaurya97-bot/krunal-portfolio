@@ -16,7 +16,6 @@ import LinkedInIcon from "@/components/LinkedInIcon";
 import { MagneticButton, SectionHeader, SpotlightCard } from "@/components/ui/MotionPrimitives";
 import { profile } from "@/data/portfolio";
 
-const roleOptions = ["Node.js Backend", "PHP / Laravel", "Full-Stack", "Backend Lead", "Other"];
 const workModeOptions = ["Remote", "Hybrid", "On-site"];
 
 export default function Contact() {
@@ -24,7 +23,7 @@ export default function Contact() {
     name: "",
     email: "",
     company: "",
-    role: roleOptions[0],
+    role: "",
     workMode: workModeOptions[0],
     message: "",
     website: "",
@@ -48,7 +47,7 @@ export default function Contact() {
       name: "",
       email: "",
       company: "",
-      role: roleOptions[0],
+      role: "",
       workMode: workModeOptions[0],
       message: "",
       website: "",
@@ -291,18 +290,14 @@ export default function Contact() {
                         >
                           Role / Stack
                         </label>
-                        <select
+                        <input
                           id="contact-role"
+                          required
                           value={form.role}
                           onChange={(e) => setForm({ ...form, role: e.target.value })}
+                          placeholder="e.g. Node.js Backend, Laravel"
                           className={inputCls}
-                        >
-                          {roleOptions.map((r) => (
-                            <option key={r} value={r}>
-                              {r}
-                            </option>
-                          ))}
-                        </select>
+                        />
                       </div>
                       <div>
                         <label
