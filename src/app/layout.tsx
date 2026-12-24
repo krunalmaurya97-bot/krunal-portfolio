@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Outfit, Plus_Jakarta_Sans, Syne } from "next/font/google";
 import { MotionProvider, ScrollProgressBar } from "@/components/ui/MotionPrimitives";
+import WinterSnow from "@/components/WinterSnow";
 import "./globals.css";
 
 const syne = Syne({
@@ -127,6 +128,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <MotionProvider>
           <ScrollProgressBar />
+          <WinterSnow />
           {children}
         </MotionProvider>
       </body>

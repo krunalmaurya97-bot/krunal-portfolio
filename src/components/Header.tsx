@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import SnowToggle from "@/components/SnowToggle";
 import { profile } from "@/data/portfolio";
 
 const links = [
@@ -97,10 +98,12 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
+          <SnowToggle />
           <ThemeToggle />
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+          <SnowToggle />
           <ThemeToggle />
           <button
             className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2 text-[var(--text-primary)]"
